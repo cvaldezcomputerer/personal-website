@@ -1,12 +1,12 @@
 # 履歴書（公開用・個人情報なし）
 
-Text of the updated 履歴書 (厚労省様式, 2026-10-27 version) with the private
+Text of the updated 履歴書 (厚労省様式, 2026-11-11 version) with the private
 fields removed: no street address, phone, birthday, gender or photo. The full
-version is `rirekisho.docx` in the Google Drive folder
+version is `rirekisho (2026-11-11).docx` in the Google Drive folder
 "Job Applications 2026 (Resumes)". This is also the content for the reduced
 public PDF planned for the site.
 
-2026年10月27日現在
+2026年11月11日現在
 
 | 項目 | 内容 |
 | --- | --- |
@@ -51,7 +51,7 @@ public PDF planned for the site.
 私の強みは、問題の根本原因を見つけて解決する力です。National AJET（会員約5,000名）のウェブサイトでは、更新するとサイトが壊れるため、プラグインの更新が止まっていました。不要なプラグインを6割以上削除して残りを最新にし、定期バックアップを整えて、安全に更新できる状態にしました。また、Cloudflare Workers と Durable Objects を使った授業用サイト（takkotaco.com）を個人で開発・運用しており、学校のある日には1日1,000回以上アクセスされています。
 
 【特技】
-ウェブ開発（TypeScript、Astro、Cloudflare Workers / D1 / Durable Objects）、ランニング、陶芸、筋トレ
+ウェブ開発（TypeScript、Astro、Cloudflare Workers / D1 / Durable Objects）、ネットワーク（CCNA）、ランニング、陶芸、筋トレ
 
 ## 本人希望記入欄
 

@@ -1,15 +1,15 @@
 # Career History
 
 Draft (English) of the 職務経歴書. Snapshot of the Google Doc
-"Career History (職務経歴書) – Cristian Valdez – Draft EN" as of 2026-10-27.
+"Career History (職務経歴書)" as of 2026-11-11.
 The Google Doc is the working copy; this file is a backup.
 
-As of October 27, 2026
+As of November 11, 2026
 Cristian Valdez
 
 ## Career Summary
 
-IT support technician turned English teacher, now returning to IT with a focus on cloud and network infrastructure. At California State University, San Bernardino I spent two years managing macOS lab computers with JAMF, resolving hardware issues, and assisting university staff with various IT tasks and problems. Since 2023 I have worked in Japan on the JET Programme in a Japanese-language workplace. Alongside that job I run the website of National AJET (5,000+ members) as volunteer webmaster, and I built and operate takkotaco.com, an English study website and town guide on Cloudflare that is used by students and teachers across Japan every school day. I hold the CCNA and JLPT N2, and I am taking the AWS Solutions Architect Associate exam in November 2026.
+IT support technician turned English teacher, now returning to IT in support and cloud and network infrastructure, with hands-on full stack development experience. At California State University, San Bernardino I spent two years managing macOS lab computers with JAMF, resolving hardware issues, and assisting university staff with various IT tasks and problems. Since 2023 I have worked in Japan on the JET Programme in a Japanese-language workplace. Alongside that job I run the website of National AJET (5,000+ members) as volunteer webmaster, and I built and operate takkotaco.com, an English study website and town guide on Cloudflare that is used by students and teachers across Japan every school day. I hold the CCNA and JLPT N2, and I am taking the AWS Solutions Architect Associate exam in November 2026.
 
 ## Work History
 
@@ -42,6 +42,7 @@ Results:
 - Cleanup and speed: removed over 60% of the plugins and over 10 unused domains and databases, cut the site from 13 GB to 2 GB, and cut page load time from about 4 seconds to about 1
 - Reliability: set up backups, stopped intermittent 500 errors, and fixed outgoing email so the newsletter works again
 - Design and content: built a shared design system in the block editor, moved all custom CSS into one stylesheet, and rebuilt the homepage and mobile menu
+- Migration (in progress): moving a partner organization's website into ajet.net
 - Coordinate technical changes with the AJET board
 
 ### oRo Miyazaki (JET Programme Internship)
@@ -49,7 +50,7 @@ Results:
 **September 2026 (1 week)**
 Intern
 
-- Wrote a requirements spec, built to it in Python and TypeScript, and presented the result to the team
+- Learned the company's software design process: wrote a requirements spec in Japanese, built a small app from it, and presented it to the team and the branch president
 
 ### California State University, San Bernardino, IT Department
 
@@ -72,7 +73,6 @@ Duties:
 
 - Over 1,000 visits on a typical school day (October 2026), about 90% from Japan and mostly from school Chromebooks
 - Real-time multiplayer classroom games with WebSocket game rooms on Durable Objects. Stack: TypeScript, Astro, Cloudflare Workers, D1, KV, automatic deploys on push to main
-- Every page in English and Japanese, with the Japanese prepared in advance and kept simple for kids, so students do not have to rely on Google Translate
 - Town guide with 19 restaurants and 4 local shrines, and a 1,810-entry dictionary of the local dialect, transcribed from a local book
 - A school web filter blocked the game server's workers.dev address and broke a class mid-lesson. Fixed it by routing the game servers through the site's own domain.
 - Open game rooms kept their servers awake all night and used up the free plan's daily limit. Traced it with Cloudflare usage data and moved the rooms to the WebSocket hibernation API.
@@ -81,6 +81,7 @@ Duties:
 
 - Edge-first blog with its own REST API on Cloudflare Workers and D1 for likes and quizzes
 - Custom Web Components with no framework, and a translation system for English, Simple English and Japanese
+- Pre-publish checker that blocks posts with missing translations, oversized images or GPS location data left in photos
 
 ## Technical Skills
 
@@ -89,7 +90,7 @@ Duties:
 | Cloud | AWS (studying for SAA-C03), Cloudflare Workers, D1, KV, Durable Objects, Pages |
 | Networking | TCP/IP, routing, switching, VLANs (CCNA) |
 | Systems and support | macOS endpoint management with JAMF, Linux, troubleshooting hardware, OS and accounts |
-| Development | TypeScript, JavaScript, Bash, Git, GitHub Actions, REST APIs, WebSockets, Astro, WordPress |
+| Development | TypeScript, JavaScript, Bash, Git, GitHub Actions, REST APIs, WebSockets, Astro, WordPress, AI-assisted development (Claude Code) |
 | Languages | English (native), Japanese (business level, JLPT N2), Spanish (conversational) |
 
 ## Certifications
@@ -103,8 +104,8 @@ Duties:
 
 **I fix the root cause, not just the symptom.** In university IT, in the AJET website and in my own platform, I make quick fixes when needed, but I always find and fix the main cause. On the AJET site, the plugins had stopped being updated because updates sometimes broke the site, which left it hard to maintain and open to security problems. I removed over 60% of the plugins, brought the rest up to date, and set up proper backups, so the site can now be updated safely. On takkotaco.com, when my users complained about inconsistent images and vocabulary, I didn't just fix those games. I unified all my vocabulary and images into an easy-to-update library that affects every game and tool at once.
 
-**I build and run real systems, not only practice projects.** takkotaco.com has real users every school day. I handle deployments, outages, costs and user feedback myself, and I enjoy that work because these are projects I care about.
+**I build and run real systems, not filler projects.** takkotaco.com has real users every school day. I handle deployments, outages, costs and user feedback myself, and I enjoy that work because these are projects I care about.
 
 **I can work in Japanese.** I have spent nearly four years in a Japanese-language workplace and can explain technical problems to non-technical staff in Japanese or English.
 
-I want to bring this habit of finding root causes, and running systems end to end, to an infrastructure or support team.
+I want to bring this habit of finding root causes, and running systems end to end, to an infrastructure, support or development team.
