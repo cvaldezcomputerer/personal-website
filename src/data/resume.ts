@@ -206,12 +206,12 @@ export const resume: Record<Lang, ResumeContent> = {
     ],
     credentials: [
       {
-        title: 'AWS Solutions Architect Associate (SAA-C03)',
+        title: 'AWS Certified Solutions Architect – Associate (SAA-C03)',
         org: 'Amazon Web Services',
-        date: 'Target Nov 2026',
-        inProgress: true,
+        date: 'November 2026',
         logo: awsLogo,
         orgUrl: 'https://aws.amazon.com/certification/certified-solutions-architect-associate/',
+        href: 'https://www.credly.com/badges/f98afd0c-5dce-4653-a194-0990de8504fa',
       },
       {
         title: 'Cisco Certified Network Associate (CCNA)',
@@ -348,12 +348,12 @@ export const resume: Record<Lang, ResumeContent> = {
     ],
     credentials: [
       {
-        title: 'AWS Solutions Architect Associate（SAA-C03）',
+        title: 'AWS認定ソリューションアーキテクト – アソシエイト（SAA-C03）',
         org: 'Amazon Web Services',
-        date: '2026年11月取得予定',
-        inProgress: true,
+        date: '2026年11月取得',
         logo: awsLogo,
         orgUrl: 'https://aws.amazon.com/certification/certified-solutions-architect-associate/',
+        href: 'https://www.credly.com/badges/f98afd0c-5dce-4653-a194-0990de8504fa',
       },
       {
         title: 'Cisco Certified Network Associate（CCNA）',

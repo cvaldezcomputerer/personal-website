@@ -211,9 +211,6 @@ a noindex meta AND go in `public/robots.txt`.
 - [ ] **Screenshot upgrades (optional)** - review the current real feature
   shots and reshoot only with the owner's approval. Face Catch includes the
   unidentifiable back of a coworker's head.
-- [ ] **AWS SAA result** - exam due late Oct / early Nov 2026. On a pass, flip
-  the credential in `resume.ts` (drop `inProgress`, add the Credly link) and
-  update the headline / OG image if the positioning changes.
 - [ ] **Accessibility sweep + Lighthouse** - landmarks, heading order, contrast,
   focus, labels. Full Lighthouse run against the deployed site.
 - [ ] **Print styles for the new homepage** - the split-sidebar home dropped

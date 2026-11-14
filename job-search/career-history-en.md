@@ -9,7 +9,7 @@ Cristian Valdez
 
 ## Career Summary
 
-IT support technician turned English teacher, now returning to IT in support and cloud and network infrastructure, with hands-on full stack development experience. At California State University, San Bernardino I spent two years managing macOS lab computers with JAMF, resolving hardware issues, and assisting university staff with various IT tasks and problems. Since 2023 I have worked in Japan on the JET Programme in a Japanese-language workplace. Alongside that job I run the website of National AJET (5,000+ members) as volunteer webmaster, and I built and operate takkotaco.com, an English study website and town guide on Cloudflare that is used by students and teachers across Japan every school day. I hold the CCNA and JLPT N2, and I am taking the AWS Solutions Architect Associate exam in November 2026.
+IT support technician turned English teacher, now returning to IT in support and cloud and network infrastructure, with hands-on full stack development experience. At California State University, San Bernardino I spent two years managing macOS lab computers with JAMF, resolving hardware issues, and assisting university staff with various IT tasks and problems. Since 2023 I have worked in Japan on the JET Programme in a Japanese-language workplace. Alongside that job I run the website of National AJET (5,000+ members) as volunteer webmaster, and I built and operate takkotaco.com, an English study website and town guide on Cloudflare that is used by students and teachers across Japan every school day. I hold the AWS Certified Solutions Architect – Associate (SAA-C03), the CCNA and JLPT N2.
 
 ## Work History
 
@@ -87,7 +87,7 @@ Duties:
 
 | Area | Skills |
 | :- | :- |
-| Cloud | AWS (studying for SAA-C03), Cloudflare Workers, D1, KV, Durable Objects, Pages |
+| Cloud | AWS (SAA certified), Cloudflare Workers, D1, KV, Durable Objects, Pages |
 | Networking | TCP/IP, routing, switching, VLANs (CCNA) |
 | Systems and support | macOS endpoint management with JAMF, Linux, troubleshooting hardware, OS and accounts |
 | Development | TypeScript, JavaScript, Bash, Git, GitHub Actions, REST APIs, WebSockets, Astro, WordPress, AI-assisted development (Claude Code) |
@@ -98,7 +98,7 @@ Duties:
 - November 2023: Japanese driver's license (ordinary)
 - January 2026: JLPT N2
 - May 2026: Cisco Certified Network Associate (CCNA)
-- November 2026: AWS Certified Solutions Architect Associate (exam scheduled)
+- November 2026: [AWS Certified Solutions Architect – Associate (SAA-C03)](https://www.credly.com/badges/f98afd0c-5dce-4653-a194-0990de8504fa)
 
 ## Self-PR
 

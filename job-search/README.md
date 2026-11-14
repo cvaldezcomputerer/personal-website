@@ -10,7 +10,7 @@ live in the Google Drive folder "Job Applications 2026 (Resumes)":
 - `Career History (職務経歴書)` (Google Doc)
 - `職務経歴書 – クリスチャン・バルデス (JA)` (Google Doc): Japanese translation of
   the career history; change the English first, then this
-- `rirekisho (2026-11-11).docx`: full 履歴書 on the 厚労省 form
+- `rirekisho (2026-11-14).docx`: full 履歴書 on the 厚労省 form
 - `Where my resume lives (update checklist)` (Google Doc): every place to
   update after a change
 

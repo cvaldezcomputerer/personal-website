@@ -72,7 +72,7 @@ American IT professional based in Japan since 2023. Two years of university IT s
 
 **Cisco Certified Network Associate (CCNA)** — Cisco, May 2026
 
-**AWS Solutions Architect Associate (SAA-C03)** — In progress, target November 2026
+**[AWS Certified Solutions Architect – Associate (SAA-C03)](https://www.credly.com/badges/f98afd0c-5dce-4653-a194-0990de8504fa)** — Amazon Web Services, November 2026
 
 **JLPT N2** — The Japan Foundation, January 2026
 
