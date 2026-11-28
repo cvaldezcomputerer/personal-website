@@ -41,13 +41,13 @@ const glance: { label: string; value: string; href?: string }[] = [
   {
     label: 'Problem',
     value:
-      'I wanted a place to post my photography and write about my life in Japan. I also wanted room to try out interactive features without a frontend framework or off-the-shelf plugins deciding how any of it behaves.',
+      'I wanted a place to post my photography and write about life in Japan, and room to experiment with interactive features without pulling in a frontend framework or off-the-shelf plugins.',
   },
   { label: 'My role', value: 'Solo designer and developer, 2024 to present.' },
   {
     label: 'Impact',
     value:
-      'Three different versions of each post that readers can swap between instantly, plus quizzes and likes on my own Workers and D1 API, all running at no cost on Cloudflare’s free tier.',
+      'Three versions of every post that readers can switch between on the spot, plus quizzes and likes backed by my own Workers and D1 API, running at no cost on Cloudflare\'s free tier.',
   },
 ];
 
@@ -76,7 +76,7 @@ rice-planting  clean
 
 school-lunch  clean
 
-14 posts checked — no errors, 0 warnings.`;
+17 posts checked - no errors, 0 warnings.`;
 
 const majorFeatures: {
   pillar: Pillar;
@@ -96,7 +96,7 @@ const majorFeatures: {
     pillar: 'authoring',
     title: 'A custom editor for trilingual posts',
     body: [
-      'A post is not one block of text. It is three language versions of every paragraph, plus captions, plus an image order, and editing that as raw MDX means counting slots by eye and getting it wrong. So the blog has its own editor, dev-only, that parses the MDX file and gives each language, caption, and image slot its own field.',
+      'Every post has three language versions of each paragraph alongside captions and image placement, and editing that as raw MDX meant counting slots by eye and constantly misaligning them. I built a local dev-only editor that parses the MDX file and gives every language version, caption, and image slot its own input field.',
       'It writes back to the same .mdx file on disk. If I ever stop using the editor, I can still open the file and keep working on it by hand.',
     ],
     media: 'editor',
@@ -139,25 +139,25 @@ const minorFeatures: {
   {
     pillar: 'reader',
     title: 'Reading settings that stay put',
-    body: 'Text size, a dark theme, and an option to stop highlighting defined words. All three are stored in localStorage and applied as classes on the root element before first paint, so nothing flashes on load. The highlight switch is there because the underlining that helps a learner is clutter to everyone else.',
+    body: 'Text size, dark mode, and a switch to turn off vocabulary underlines. All three save to localStorage and apply to the root element before first paint so the page does not flash on load. Turning off underlines keeps the page clean for readers who do not need the definitions.',
     media: 'none',
   },
   {
     pillar: 'reader',
     title: 'Reading controls within reach',
-    body: 'The language selector and settings live in a small floating bar that can be hidden entirely from the settings panel. On a phone it sits a thumb away from where you are already holding the screen, and it disappears completely for anyone who just wants to read.',
+    body: 'The language toggle and reading settings sit in a small floating bar near the bottom of the screen on mobile so you can reach them with a thumb, and you can hide the bar from the settings panel if you just want plain text.',
     media: 'none',
   },
   {
     pillar: 'reader',
     title: 'Likes',
-    body: 'A like button on the same API. One counter, one endpoint, and no third-party script loading on every post to support it.',
+    body: 'A simple like counter on the same Workers API, avoiding third-party embed scripts on every post.',
     media: 'none',
   },
   {
     pillar: 'authoring',
     title: 'Preparing photos before the build',
-    body: 'An image preparation script handles the HEIC photos from my phone. It converts them to JPEG, corrects their orientation, and shrinks anything larger than 1600px. It removes the GPS data but keeps the camera, lens, and date, which I use elsewhere on the blog. Files that are already ready are skipped. Astro creates the final AVIF and WebP versions when the site builds.',
+    body: 'A script converts phone HEIC photos to JPEG, fixes orientation, resizes large images, and strips GPS data while keeping camera metadata. Astro generates the final AVIF and WebP versions at build time.',
     media: 'none',
   },
 ];
@@ -344,23 +344,20 @@ const minorFeatures: {
     <div class="prose">
       <h2>What I took away</h2>
       <p>
-        Web Components have been a good fit for things that only appear on some
-        posts, like quizzes, tooltips, galleries and the settings panel. A post
-        only downloads the JavaScript for the components it actually uses, and
-        I have been able to avoid loading a whole frontend framework alongside
-        them.
+        Web Components worked well for features that only show up on certain
+        posts, like quizzes, tooltips, and photo galleries. Keeping each
+        interactive piece isolated meant plain reading posts stayed lightweight
+        without pulling in a full frontend framework.
       </p>
       <p>
-        Image handling needed more automation than I expected. The preprocessing
-        script now converts HEIC files, resizes large photos, and strips metadata
-        before Astro builds the final avif and webp versions. Before that I was
-        double-optimizing some images and skipping others entirely, then
-        wondering why some posts felt slow.
+        Automating photo prep earlier would have saved a lot of guesswork.
+        Before writing the script, I was double-compressing some photos and
+        missing others, then wondering why certain posts felt heavy.
       </p>
       <p>
-        Some interactive features were more distracting than useful. I removed a
-        few and made others optional through the settings panel, so the blog
-        still works as a straightforward reading experience.
+        A few interactive ideas turned out to be more distracting than helpful.
+        Cutting some of them and making the rest optional in the settings panel
+        kept the blog pleasant to read.
       </p>
     </div>
 
@@ -368,8 +365,8 @@ const minorFeatures: {
     <section class="arch" aria-label="Architecture">
       <h2>Architecture</h2>
       <p class="arch-intro">
-        I built the interactive features with native Web Components, so the
-        blog does not need a frontend framework.
+        Static Astro pages paired with native Web Components and a small Workers
+        API.
       </p>
 
       <div class="arch-list">
@@ -387,9 +384,9 @@ const minorFeatures: {
             D1
           </h3>
           <p>
-            Likes and quiz data go through my own endpoints, so quizzes can
-            follow the language toggle and I can design the like button to match
-            the rest of the site. I maintain the API and its data model myself.
+            Likes and quiz data run through custom endpoints on the same Worker,
+            which lets quizzes react to the site's language toggle and keeps the
+            UI consistent with the rest of the blog.
           </p>
         </div>
 
@@ -399,8 +396,9 @@ const minorFeatures: {
             interactive piece
           </h3>
           <p>
-            Each one is a custom element, so a post with no interactive parts
-            ships no JavaScript at all.
+            Quizzes, tooltips, galleries, and the settings panel are built as
+            standard custom elements and loaded only on posts that include them,
+            so a plain post ships zero component JavaScript.
           </p>
         </div>
 

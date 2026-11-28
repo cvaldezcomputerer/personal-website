@@ -1,8 +1,8 @@
 ---
 name: Takko Town English Guide
 nameJa: 田子町 英語ガイド
-tagline: A full-stack English guide and classroom game platform I built for the town where I teach.
-taglineJa: 青森のにんにくの町のための、フルスタックの英語ガイド兼ゲームプラットフォーム。
+tagline: A bilingual town guide and classroom platform with over 30 English games and tools, used daily by schools across Japan.
+taglineJa: 田子町の英語ガイドと、全国の学校で毎日使われている30以上の英語ゲーム・授業ツール。
 cardImage: ../../assets/images/takkotaco.png
 url: https://takkotaco.com
 stack: [Astro, Cloudflare Workers, Durable Objects, D1, KV, WebSockets, TypeScript]

@@ -122,7 +122,7 @@ export const resume: Record<Lang, ResumeContent> = {
       relocation: 'Open to relocating anywhere in Japan',
       imageAlt: 'Cristian planting rice with local students at a community rice-planting class in Aomori',
       summary:
-        'Cristian Valdez builds full stack serverless apps on Cloudflare, including classroom tools used by teachers across Japan, and runs the website for a 5,000-member organization. American IT professional based in Takko, Aomori, CCNA certified, with business-level Japanese (JLPT N2). Open to relocating anywhere in Japan.',
+        'Cristian Valdez builds full stack serverless apps on Cloudflare, including classroom tools used by teachers across Japan, and runs the website for a 5,000+ member organization. American IT professional based in Takko, Aomori, AWS Solutions Architect and CCNA certified, with business-level Japanese (JLPT N2). Open to relocating anywhere in Japan.',
       paragraphs: [
         "I'm an American living in Aomori, Japan. I came over in 2023 to teach on the <a href=\"https://jetprogramme.org\">JET Programme</a>, but I never stopped making things and messing with tech on the side. Personal projects have been a constant the whole time, and I keep learning whatever a project needs or whatever I happen to be curious about. As my time on JET comes to a close, I'm looking to move back into tech here in Japan, in IT support, networking, cloud infrastructure, or full stack development, and I'm open to relocating anywhere in the country.",
         "Mostly I just build things for myself: whatever would actually be useful, or whatever I want to understand better. That might be <a href=\"https://takkotaco.com/game/\">tools for the classroom</a>, a place to <a href=\"https://bloggydoggy.com\">express myself</a>, or a quick fix for something annoying, like a Chrome extension or a custom keyboard. I like being able to customize and tinker, and I'm not satisfied until I get something exactly how I want it.",
@@ -139,7 +139,7 @@ export const resume: Record<Lang, ResumeContent> = {
         orgUrl: 'https://jetprogramme.org/en/',
         bullets: [
           'Team-teach English at 3 public schools in rural Aomori, working daily in a fully Japanese-language environment.',
-          'Adapt technical and educational material for non-native speakers across a wide range of proficiency levels, which takes clear communication, both written and spoken.',
+          'Adapt technical and educational content for non-native English speakers across varying proficiency levels.',
           'Built takkotaco.com, an English guide to Takko plus classroom games and tools, now used by teachers across Japan.',
         ],
       },
@@ -181,7 +181,7 @@ export const resume: Record<Lang, ResumeContent> = {
     skills: [
       {
         label: 'Cloud & Infrastructure',
-        items: ['AWS', 'Cloudflare (Workers, Pages, D1, Durable Objects)', 'Linux'],
+        items: ['AWS (SAA certified)', 'Cloudflare (Workers, Pages, D1, KV, Durable Objects)', 'Linux'],
       },
       {
         label: 'Networking',
@@ -216,7 +216,7 @@ export const resume: Record<Lang, ResumeContent> = {
       {
         title: 'Cisco Certified Network Associate (CCNA)',
         org: 'Cisco',
-        date: '2026',
+        date: 'May 2026',
         logo: ccnaLogo,
         orgUrl: 'https://www.cisco.com/site/us/en/learn/training-certifications/certifications/associate/ccna.html',
         href: 'https://www.credly.com/badges/ef082539-aa81-43db-88a6-ec3ceffe4980/public_url',
@@ -224,14 +224,14 @@ export const resume: Record<Lang, ResumeContent> = {
       {
         title: 'JLPT N2',
         org: 'The Japan Foundation',
-        date: '2026',
+        date: 'January 2026',
         logo: jlptLogo,
         orgUrl: 'https://www.jlpt.jp/e/',
       },
       {
         title: 'B.A. Computer Information Systems',
         org: 'California State University, San Bernardino',
-        date: '2022',
+        date: 'June 2022',
         logo: csusbLogo,
         orgUrl: 'https://www.csusb.edu/',
       },
@@ -264,7 +264,7 @@ export const resume: Record<Lang, ResumeContent> = {
       relocation: '日本国内どこでも転居可能',
       imageAlt: '青森の地域の田植え教室で、地元の生徒たちと田植えをするクリスチャン',
       summary:
-        'Cristian Valdez（クリスチャン・バルデス）は、全国の先生が使う授業用ツールをはじめ、Cloudflare上でフルスタックのサーバーレスアプリを開発し、会員5,000人以上の団体のウェブサイトを運営する、アメリカ出身のITエンジニアです。青森県田子町在住、CCNA取得、ビジネスレベルの日本語（JLPT N2）。日本国内であればどこへでも転居可能です。',
+        'Cristian Valdez（クリスチャン・バルデス）は、全国の先生が使う授業用ツールをはじめ、Cloudflare上でフルスタックのサーバーレスアプリを開発し、会員5,000人以上の団体のウェブサイトを運営する、アメリカ出身のITエンジニアです。青森県田子町在住、AWS認定ソリューションアーキテクト・CCNA取得、ビジネスレベルの日本語（JLPT N2）。日本国内であればどこへでも転居可能です。',
       paragraphs: [
         '青森県に住んでいる、アメリカ出身です。2023年に<a href="https://jetprogramme.org">JETプログラム</a>の外国語指導助手として来日しましたが、その後もものづくりや技術いじりの手を止めることはありませんでした。個人プロジェクトはずっと続けてきていて、プロジェクトに必要なことや、その時々で気になったことを学び続けています。JETでの任期が終わりに近づいた今、日本でITの世界へ戻ろうと考えていて、ITサポート、ネットワーク、クラウドインフラ、フルスタック開発の分野を目指しています。日本国内であれば、どこへでも転居できます。',
         '基本的には、自分のために物を作っています。実際に役立つものだったり、もっと深く理解したいと思ったものだったりです。たとえば<a href="https://takkotaco.com/game/">授業で使えるツール</a>だったり、<a href="https://bloggydoggy.com">自分を表現する場所</a>だったり、Chrome拡張機能や自作キーボードのように、ちょっとした面倒を解決するものだったりします。自分好みにカスタマイズしたり、いじったりするのが好きで、思い通りになるまで納得できない性格です。',
@@ -281,7 +281,7 @@ export const resume: Record<Lang, ResumeContent> = {
         orgUrl: 'https://jetprogramme.org/en/',
         bullets: [
           '青森県の公立学校3校で英語のティームティーチングを担当し、日々すべて日本語の環境で勤務しています。',
-          '幅広いレベルの非ネイティブ話者向けに技術的・教育的な教材をかみ砕いて伝えており、明確な文章・口頭でのコミュニケーション力が求められます。',
+          '幅広いレベルの英語学習者に向けて、技術的・教育的な教材をわかりやすくかみ砕いて伝えています。',
           '田子町の英語ガイドと授業用のゲーム・ツールをまとめたサイト「takkotaco.com」を開発し、全国の教員にも利用されています。',
         ],
       },
@@ -323,7 +323,7 @@ export const resume: Record<Lang, ResumeContent> = {
     skills: [
       {
         label: 'クラウド・インフラ',
-        items: ['AWS', 'Cloudflare（Workers、Pages、D1、Durable Objects）', 'Linux'],
+        items: ['AWS（SAA取得）', 'Cloudflare（Workers、Pages、D1、KV、Durable Objects）', 'Linux'],
       },
       {
         label: 'ネットワーク',
@@ -350,7 +350,7 @@ export const resume: Record<Lang, ResumeContent> = {
       {
         title: 'AWS認定ソリューションアーキテクト – アソシエイト（SAA-C03）',
         org: 'Amazon Web Services',
-        date: '2026年11月取得',
+        date: '2026年11月',
         logo: awsLogo,
         orgUrl: 'https://aws.amazon.com/certification/certified-solutions-architect-associate/',
         href: 'https://www.credly.com/badges/f98afd0c-5dce-4653-a194-0990de8504fa',
@@ -358,7 +358,7 @@ export const resume: Record<Lang, ResumeContent> = {
       {
         title: 'Cisco Certified Network Associate（CCNA）',
         org: 'Cisco',
-        date: '2026年',
+        date: '2026年5月',
         logo: ccnaLogo,
         orgUrl: 'https://www.cisco.com/site/us/en/learn/training-certifications/certifications/associate/ccna.html',
         href: 'https://www.credly.com/badges/ef082539-aa81-43db-88a6-ec3ceffe4980/public_url',
@@ -366,14 +366,14 @@ export const resume: Record<Lang, ResumeContent> = {
       {
         title: 'JLPT N2',
         org: '国際交流基金',
-        date: '2026年',
+        date: '2026年1月',
         logo: jlptLogo,
         orgUrl: 'https://www.jlpt.jp/j/',
       },
       {
         title: 'コンピューター情報システム学士（B.A.）',
         org: 'カリフォルニア州立大学サンバーナディーノ校',
-        date: '2022年',
+        date: '2022年6月',
         logo: csusbLogo,
         orgUrl: 'https://www.csusb.edu/',
       },
