@@ -1,7 +1,9 @@
 ---
 /** Shared compact lockup used at the top of each project case study. */
+import type { ImageMetadata } from 'astro';
 import Icon from '~/components/Icon.astro';
 import LogoTile from '~/components/LogoTile.astro';
+import ThemeImage from '~/components/ThemeImage.astro';
 
 interface Props {
   name: string;
@@ -10,9 +12,12 @@ interface Props {
   logo: string;
   url?: string;
   repo?: string;
+  heroImage?: ImageMetadata;
+  heroImageDark?: ImageMetadata;
+  heroAlt?: string;
 }
 
-const { name, tagline, meta, logo, url, repo } = Astro.props;
+const { name, tagline, meta, logo, url, repo, heroImage, heroImageDark, heroAlt } = Astro.props;
 ---
 
 <header class="case-head">
@@ -43,6 +48,20 @@ const { name, tagline, meta, logo, url, repo } = Astro.props;
       }
     </div>
   </div>
+
+  {
+    heroImage && (
+      <div class="case-hero">
+        <ThemeImage
+          src={heroImage}
+          darkSrc={heroImageDark}
+          alt={heroAlt ?? `Screenshot of ${name}`}
+          width={1440}
+          loading="eager"
+        />
+      </div>
+    )
+  }
 </header>
 
 <style>
@@ -96,6 +115,20 @@ const { name, tagline, meta, logo, url, repo } = Astro.props;
   }
   .visit-link :global(svg) { width: 0.9em; height: 0.9em; flex: none; }
   .visit-link:hover { color: var(--color-accent); border-color: var(--color-accent); }
+
+  .case-hero {
+    margin-top: var(--space-6);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    background: var(--color-surface);
+  }
+  .case-hero :global(img) {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
 
   @media (max-width: 640px) {
     .summary-row { grid-template-columns: 1fr; align-items: start; }

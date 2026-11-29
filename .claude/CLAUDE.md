@@ -41,9 +41,10 @@ avoid (researched):
 
 Other firm rules:
 
-- **No em dashes** in prose / UI copy / meta / alt text. Use hyphens, commas,
-  colons, parentheses, or rephrase. (The owner reads em dashes as an AI tell.)
-  Fine only as a title separator ("Page - Site") and in code comments.
+- **No dashes or parentheses in site prose / UI copy / alt text.** Use plain
+  sentences, commas, or colons instead of em dashes, hyphenated compounds, or
+  parenthetical asides (the owner reads them as AI tells). Fine only as a title
+  separator ("Page - Site"), date ranges, code, and code comments.
 - **No emojis** in site chrome.
 - **Prefer SVG.** Inline-SVG via `src/components/Icon.astro` (Lucide line
   paths); no icon webfont / CDN.
@@ -115,6 +116,8 @@ Read the relevant official guide before changing these areas:
 - **Resume / About / skills / experience:** `src/data/resume.ts`. Bilingual:
   `contact` is language-neutral, the rest is `resume[lang]` (en/ja side by side).
   Phone number is deliberately omitted from the public site.
+- **Job search docs & update checklist:** `job-search/README.md`. Read before
+  syncing resumes, 履歴書 / 職務経歴書 PDFs, or Google Drive copies.
 - **UI strings (chrome):** `src/i18n/ui.ts` (`ui[lang]`). Author-written JA.
 - **Project cards:** `src/content/projects/*.md`. These files contain
   frontmatter only, including `nameJa`, `taglineJa`, and `cardImage`.
@@ -200,17 +203,6 @@ a noindex meta AND go in `public/robots.txt`.
 
 ## TODO
 
-- [ ] **Prose voice audit** - the case-study prose reads as AI-written in
-  places. Two tells run through both pages: the "The benefit is X. The limit is
-  Y." template repeated across every Architecture paragraph, and a constant
-  "not X, but Y" antithesis habit. The concrete first-person passages are fine;
-  it is the scaffolding that needs rewriting. There is no prose-writing skill in
-  this repo (`writing-for-agents` governs agent docs only); the blog repo's
-  `writing-fragments` / `writing-shape` / `writing-beats` are drafting
-  processes, not audits.
-- [ ] **Screenshot upgrades (optional)** - review the current real feature
-  shots and reshoot only with the owner's approval. Face Catch includes the
-  unidentifiable back of a coworker's head.
 - [ ] **Accessibility sweep + Lighthouse** - landmarks, heading order, contrast,
   focus, labels. Full Lighthouse run against the deployed site.
 - [ ] **Print styles for the new homepage** - the split-sidebar home dropped

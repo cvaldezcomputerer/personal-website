@@ -14,22 +14,30 @@
  * the sound buttons, and the prefecture map (JapanMap, hoverable).
  */
 import { getEntry } from 'astro:content';
-import { Image } from 'astro:assets';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import Icon from '~/components/Icon.astro';
 import ProjectCaseHeader from '~/components/ProjectCaseHeader.astro';
+import ThemeImage from '~/components/ThemeImage.astro';
 import JapanMap from '~/components/JapanMap.astro';
 import StrokeWord from '~/components/takkotaco/StrokeWord.astro';
 import LangToggle from '~/components/takkotaco/LangToggle.astro';
 import SoundButton from '~/components/takkotaco/SoundButton.astro';
 import gamesShot from '~/assets/images/takkotaco/games.png';
+import gamesDarkShot from '~/assets/images/takkotaco/games-dark.png';
 import worksheetShot from '~/assets/images/takkotaco/worksheet-maker.png';
-import guideShot from '~/assets/images/takkotaco/town-guide.png';
-import feedbackShot from '~/assets/images/takkotaco/feedback-widget.png';
-import faceCatchShot from '~/assets/images/takkotaco/face-catch.png';
-import wordSetsShot from '~/assets/images/takkotaco/word-sets.png';
+import worksheetDarkShot from '~/assets/images/takkotaco/worksheet-maker-dark.png';
+import takkoBenShot from '~/assets/images/takkotaco/takko-ben.png';
+import takkoBenDarkShot from '~/assets/images/takkotaco/takko-ben-dark.png';
+import abcOniShot from '~/assets/images/takkotaco/abc-oni.webp';
+import abcOniDarkShot from '~/assets/images/takkotaco/abc-oni-dark.webp';
+import whereIsItShot from '~/assets/images/takkotaco/where-is-it.webp';
+import whereIsItDarkShot from '~/assets/images/takkotaco/where-is-it-dark.webp';
+import warmUpShot from '~/assets/images/takkotaco/warm-up.png';
+import warmUpDarkShot from '~/assets/images/takkotaco/warm-up-dark.png';
 import trainShot from '~/assets/images/takkotaco/train-mode.png';
+import trainDarkShot from '~/assets/images/takkotaco/train-mode-dark.png';
 import restaurantsShot from '~/assets/images/takkotaco/restaurants.png';
+import restaurantsDarkShot from '~/assets/images/takkotaco/restaurants-dark.png';
 const takkotacoLogo = '/logos/takkotaco.svg';
 
 const entry = await getEntry('projects', 'takkotaco');
@@ -48,7 +56,7 @@ const glance: { label: string; value: string; href?: string }[] = [
   {
     label: 'Impact',
     value:
-      'Over 30 classroom games and tools used by schools across Japan, averaging around 2,000 visits on typical school days (peaking over 3,000 in November 2026), running on Cloudflare\'s free tier.',
+      'Over 30 classroom games and tools used by schools across Japan, averaging around 2,000 visits on typical school days and peaking over 3,000 in November 2026, all running on Cloudflare\'s free tier.',
   },
 ];
 
@@ -66,6 +74,7 @@ const majorFeatures: {
   title: string;
   body: string | string[];
   image?: ImageMetadata;
+  darkImage?: ImageMetadata;
   alt?: string;
 }[] = [
   {
@@ -73,16 +82,18 @@ const majorFeatures: {
     title: 'A growing classroom toolkit',
     body: 'Over 30 games and classroom tools now, from flashcards and printable worksheets to typing tests, shopping roleplay, and drawing games. They are built for school Chromebooks, iPads, and a classroom projector. I do not keep a roadmap: I add tools when a lesson needs one or another teacher asks, and cut anything that does not hold up in class.',
     image: gamesShot,
+    darkImage: gamesDarkShot,
     alt: 'The takkotaco.com games page: a category sidebar on the left showing 33 tools across Games, Study tools, In class, and Make and print, alongside cards for ABC Order, Store Game, and Where Is It? with topic tags and Play buttons',
   },
   {
     pillar: 'classroom',
     title: 'One shared vocabulary database',
     body: [
-      'Every game and tool reads from one shared vocabulary database (over 800 words across 53 categories) plus 150 grammar patterns. Add or fix a word, picture, or voice clip in one place and it updates across the flashcards, worksheets, quizzes, and dictionary at once.',
+      'Every game and tool reads from one shared vocabulary database with over 800 words across 53 categories, plus 150 grammar patterns. Add or fix a word, picture, or voice clip in one place and it updates across the flashcards, worksheets, quizzes, and dictionary at once.',
       'Adding a new word only takes a single line of text, since games fall back to a browser voice until I generate audio for it later. Images and ElevenLabs voice clips are pulled in with small batch scripts whenever I have new words ready.',
     ],
     image: worksheetShot,
+    darkImage: worksheetDarkShot,
     alt: 'The worksheet maker: word categories and page options on the left, a live preview of a printable vocabulary sheet with illustrated drink words on the right',
   },
   {
@@ -90,10 +101,11 @@ const majorFeatures: {
     title: 'Writing the town down in English',
     body: [
       'The site started as a town guide because Takko barely existed in English online. I wanted a guide written by someone actually living and working here, covering the local spots, restaurants, and shrines that never make prefecture tourism pages.',
-      'Most of my time on the guide went into Takko-ben, the local dialect. I transcribed a local book,「南部田子の言葉」, into a searchable dictionary of over 1,800 entries with standard Japanese and English definitions, plus a word of the day on the homepage.',
+      'Most of my time on the guide went into the local dialect, Takko ben. I transcribed a local book,「南部田子の言葉」, into a searchable dictionary of over 1,800 entries with standard Japanese and English definitions, plus a word of the day on the homepage.',
     ],
-    image: guideShot,
-    alt: 'The takkotaco.com homepage: a student-painted mural behind "Welcome to Takko Machi", with links to the English games and the town guide',
+    image: takkoBenShot,
+    darkImage: takkoBenDarkShot,
+    alt: 'The Takko ben dictionary page: search bar, kana filter buttons, a Very unique only toggle, 1,818 words, and entries showing dialect spelling, standard Japanese, and English definitions',
   },
 ];
 
@@ -105,6 +117,7 @@ const minorFeatures: {
   body: string;
   media: 'letters' | 'map' | 'lang' | 'sound' | 'shot' | 'none';
   image?: ImageMetadata;
+  darkImage?: ImageMetadata;
   alt?: string;
   // A screenshot too dense to read in the narrow side column: render it
   // full-width under the text instead.
@@ -112,11 +125,33 @@ const minorFeatures: {
 }[] = [
   {
     pillar: 'classroom',
-    title: 'Camera and mic games',
-    body: 'Face Catch uses the webcam to track your face so students move their head to catch falling letters. Letter or Not uses the microphone and speech recognition so the class can shout YES or NO at shapes on the board. Both run straight in the browser with nothing to install.',
+    title: 'ABC Order and Oni Mode',
+    body: 'The most played game on the site, with over 30,000 plays a month combined. Click all 26 letters in order, with a D1 leaderboard. Oni Mode turns it into a one life boss fight with Shinkansen trains and flying obstacles.',
     media: 'shot',
-    image: faceCatchShot,
-    alt: 'Face Catch running: a webcam view with a heart marker tracking the player\'s face, a letter U falling from the left, and score, best and lives readouts above',
+    wide: true,
+    image: abcOniShot,
+    darkImage: abcOniDarkShot,
+    alt: 'ABC Order Oni Mode: a boss fight with a Shinkansen train, pixel hamburgers, scattered letter tiles, and a train conductor saying "Please stand ON the yellow line!"',
+  },
+  {
+    pillar: 'classroom',
+    title: 'Where Is It?',
+    body: 'A 3D bedroom scene for practicing prepositions like in, on, by, and under. Students look around the room to find the item and answer the prompt in English.',
+    media: 'shot',
+    wide: true,
+    image: whereIsItShot,
+    darkImage: whereIsItDarkShot,
+    alt: 'Where Is It? running: a 3D isometric bedroom with furniture and everyday objects, and a prompt card asking "Where are the soccer shoes?"',
+  },
+  {
+    pillar: 'classroom',
+    title: 'Daily Warm Up',
+    body: 'A classroom routine for starting class with feelings, weather, date, and time in order, with toggles to skip steps or turn on a classroom pointer. Also has an offline save toggle for classrooms with spotty wifi.',
+    media: 'shot',
+    wide: true,
+    image: warmUpShot,
+    darkImage: warmUpDarkShot,
+    alt: 'The Daily Warm Up hub: four toggleable steps for feelings, weather, date, and time alongside an offline save button',
   },
   {
     pillar: 'classroom',
@@ -127,25 +162,8 @@ const minorFeatures: {
   {
     pillar: 'classroom',
     title: 'Game audio and Mii mode',
-    body: 'Words play a recorded clip when available and fall back to the browser voice otherwise. Mii mode randomizes the browser voice pitch and speed to make things sillier in class. Try Apple (recorded clip) and Chicken (Mii mode) here.',
+    body: 'Words play a recorded clip when available and fall back to the browser voice otherwise. Mii mode randomizes the browser voice pitch and speed to make things sillier in class. Try Apple for the recorded clip and Chicken for Mii mode.',
     media: 'sound',
-  },
-  {
-    pillar: 'classroom',
-    title: 'Teacher word sets',
-    body: 'Teachers can sign in with Google to save custom word lists that work across the games, flashcards, and worksheet maker without retyping them.',
-    media: 'shot',
-    wide: true,
-    image: wordSetsShot,
-    alt: 'The My Word Sets page: two saved sets, "4th grade" and "Unit 4", each showing its word chips and bilingual edit and delete buttons',
-  },
-  {
-    pillar: 'classroom',
-    title: 'Feedback to Discord',
-    body: 'A postbox widget on the games sends student and teacher messages straight into a Discord channel, which has become my fastest way to hear what broke or what teachers want next.',
-    media: 'shot',
-    image: feedbackShot,
-    alt: 'The feedback widget panel: a Japanese postbox illustration above a message box and send button',
   },
   {
     pillar: 'town',
@@ -160,7 +178,8 @@ const minorFeatures: {
     media: 'shot',
     wide: true,
     image: restaurantsShot,
-    alt: 'The Takko restaurants page: a hanging wooden shop sign reading Restaurants, an English introduction to eating in town, and an interactive map of Takko with numbered pins color-coded by food category',
+    darkImage: restaurantsDarkShot,
+    alt: 'The Takko restaurants page: a hanging wooden shop sign reading Restaurants, an English introduction to eating in town, and an interactive map of Takko with numbered pins color coded by food category',
   },
   {
     pillar: 'town',
@@ -169,6 +188,7 @@ const minorFeatures: {
     media: 'shot',
     wide: true,
     image: trainShot,
+    darkImage: trainDarkShot,
     alt: 'takkotaco.com in train mode: an LED departure board scrolling tool names, two link cards styled as JR tickets marked 乗車券 TICKET and 特急券 EXPRESS, and the town guide links styled as a yellow and blue station direction sign',
   },
   {
@@ -191,6 +211,9 @@ const minorFeatures: {
       logo={takkotacoLogo}
       url={d.url}
       repo={d.repo}
+      heroImage={d.cardImage}
+      heroImageDark={d.cardImageDark}
+      heroAlt="The takkotaco.com homepage: a Welcome to TakkoTaco card over a student painted mural with links to English Games and the Town Guide, plus a daily date and weather sidebar"
     />
 
     <!-- At a glance -->
@@ -223,9 +246,8 @@ const minorFeatures: {
       <h2>Overview</h2>
       <p>
         I started the site to solve small problems I kept running into while
-        teaching. It has grown into two things under one roof: an English guide
-        to Takko (including a dictionary of the local dialect) and a classroom
-        platform with over 30 games and tools.
+        teaching. Now it is both an English guide to Takko with a local dialect
+        dictionary, and a classroom site with over 30 games and tools.
       </p>
 
     </div>
@@ -249,7 +271,13 @@ const minorFeatures: {
                       ))}
                     </div>
                     {f.image && (
-                      <Image class="major-shot" src={f.image} alt={f.alt ?? ''} width={1440} />
+                      <ThemeImage
+                        class="major-shot"
+                        src={f.image}
+                        darkSrc={f.darkImage}
+                        alt={f.alt ?? ''}
+                        width={1440}
+                      />
                     )}
                   </article>
                 ))}
@@ -281,9 +309,10 @@ const minorFeatures: {
                       </div>
                     )}
                     {f.media === 'shot' && f.image && (
-                      <Image
+                      <ThemeImage
                         class="minor-shot"
                         src={f.image}
+                        darkSrc={f.darkImage}
                         alt={f.alt ?? ''}
                         width={f.wide ? Math.min(f.image.width, 1200) : 520}
                       />
@@ -297,8 +326,9 @@ const minorFeatures: {
 
       <p class="minor-more">
         There is more on the site than fits here, including a Store Game for
-        shopping roleplay, a room-search game (Where Is It?), a typing test, a
-        classroom train timer, and a name-writing tool.
+        shopping roleplay, a festival shooting game called Vocab Shateki,
+        printable Bingo and Word Search makers, a typing test, and a classroom
+        train timer.
       </p>
     </section>
 
@@ -316,8 +346,8 @@ const minorFeatures: {
       </p>
       <p>
         Running real daily traffic on Cloudflare's free tier taught me a lot
-        about production ops. Normal usage sits well under every free-tier
-        limit; the only times I hit a cap were because of bugs in my own code
+        about production ops. Normal usage sits well under every free tier
+        limit. The only times I hit a cap were because of bugs in my own code
         that only showed up once enough schools started using it.
       </p>
     </div>
@@ -328,13 +358,13 @@ const minorFeatures: {
       <p class="arch-intro">
         Astro deployed as a Cloudflare Worker, built to stay fast on school
         Chromebooks and free to run. Even at over 2,000 visits on school days,
-        normal traffic stays well below Cloudflare's free-tier limits.
+        normal traffic stays well below Cloudflare's free tier limits.
       </p>
 
       <div class="arch-list">
         <div class="arch-row">
           <h3 class="arch-head">
-            <Icon name="file-code" class="arch-icon" /> Astro, static-first
+            <Icon name="file-code" class="arch-icon" /> Astro, static first
           </h3>
           <p>
             Public pages ship as static HTML, so they load fast on older
@@ -349,9 +379,9 @@ const minorFeatures: {
             <Icon name="box" class="arch-icon" /> Durable Objects for live class games
           </h3>
           <p>
-            Real-time classroom games run on separate Workers where each room is
-            a Durable Object over WebSockets (including a Kahoot-style class
-            quiz still in progress). When school web filters blocked
+            Live classroom games run on separate Workers where each room is a
+            Durable Object over WebSockets, including a Kahoot style class quiz
+            still in progress. When school web filters blocked
             <code>*.workers.dev</code>, I moved the game servers under
             <code>takkotaco.com/parties/*</code>. After a host tab left open
             overnight burned the free daily duration cap, I switched to the
@@ -377,9 +407,9 @@ const minorFeatures: {
           <p>
             D1 stores leaderboards and feedback, and KV holds teacher sessions.
             In November 2026, a bug scanning the full leaderboard table on every
-            load hit D1's 5M daily row-read limit; storing best runs and
-            edge-caching public reads via Cloudflare's Cache API brought reads
-            right back well under the free limit.
+            load hit D1's 5M daily row read limit. Storing best runs and caching
+            public reads via Cloudflare's Cache API brought reads right back
+            well under the free limit.
           </p>
         </div>
 
@@ -388,11 +418,11 @@ const minorFeatures: {
             <Icon name="triangle-alert" class="arch-icon" /> Production issues
           </h3>
           <p>
-            Before moving off Cloudflare Pages, two sneaky issues bit me:
-            putting a build-time <code>PUBLIC_*</code> variable in the runtime
-            secrets panel (which deploys cleanly and silently falls back in
-            production), and 1.4 MB of gitignored Vite dev-toolbar files
-            accidentally shipping from inside <code>public/</code>.
+            Before moving off Cloudflare Pages, two sneaky issues bit me.
+            Putting a build time <code>PUBLIC_*</code> variable in the runtime
+            secrets panel deploys cleanly and silently falls back in production,
+            and 1.4 MB of gitignored Vite dev toolbar files were accidentally
+            shipping from inside <code>public/</code>.
           </p>
         </div>
       </div>

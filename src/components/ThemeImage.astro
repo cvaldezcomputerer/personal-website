@@ -1,0 +1,51 @@
+---
+/**
+ * ThemeImage - renders an Astro <Image>, swapping to `darkSrc` when
+ * html[data-theme="dark"] is set (pre-paint via ThemeScript, zero flash).
+ * Falls back to a single <Image> when `darkSrc` is omitted.
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: ImageMetadata;
+  darkSrc?: ImageMetadata;
+  alt: string;
+  width: number;
+  class?: string;
+  loading?: 'eager' | 'lazy';
+}
+
+const { src, darkSrc, alt, width, class: className, loading } = Astro.props;
+---
+
+{
+  darkSrc ? (
+    <>
+      <Image
+        src={src}
+        alt={alt}
+        width={width}
+        loading={loading}
+        class:list={[className, 'theme-img--light']}
+      />
+      <Image
+        src={darkSrc}
+        alt={alt}
+        width={width}
+        loading={loading}
+        class:list={[className, 'theme-img--dark']}
+      />
+    </>
+  ) : (
+    <Image src={src} alt={alt} width={width} loading={loading} class={className} />
+  )
+}
+
+<style>
+  /* <Image> output carries no component scope, so target via :global.
+     !important wins over parent display:block rules on .major-shot / .minor-shot. */
+  :global(.theme-img--dark) { display: none !important; }
+  :global(html[data-theme='dark'] .theme-img--light) { display: none !important; }
+  :global(html[data-theme='dark'] .theme-img--dark) { display: block !important; }
+</style>

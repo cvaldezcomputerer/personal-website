@@ -22,8 +22,9 @@ const projects = defineCollection({
       featured: z.boolean().default(false),
       order: z.number().default(99),
       heroImage: image().optional(),
-      // Screenshot shown on the homepage project card.
+      // Screenshot shown on the homepage project card and top of the case study.
       cardImage: image().optional(),
+      cardImageDark: image().optional(),
     }),
 });
 

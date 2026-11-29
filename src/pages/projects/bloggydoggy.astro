@@ -19,16 +19,17 @@
  * sharp does not strip their animation.
  */
 import { getEntry } from 'astro:content';
-import { Image } from 'astro:assets';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import Icon from '~/components/Icon.astro';
 import ProjectCaseHeader from '~/components/ProjectCaseHeader.astro';
+import ThemeImage from '~/components/ThemeImage.astro';
 import Loader from '~/components/bloggydoggy/Loader.astro';
 import LangDemo from '~/components/bloggydoggy/LangDemo.astro';
 import QuizDemo from '~/components/bloggydoggy/QuizDemo.astro';
 import Explain from '~/components/bloggydoggy/Explain.astro';
 import PressToLight from '~/components/bloggydoggy/PressToLight.astro';
 import galleryShot from '~/assets/images/bloggydoggy/gallery.png';
+import galleryDarkShot from '~/assets/images/bloggydoggy/gallery-dark.png';
 import editorShot from '~/assets/images/bloggydoggy/dev-editor.png';
 const bloggydoggyLogo = '/logos/bloggydoggy.svg';
 
@@ -41,7 +42,7 @@ const glance: { label: string; value: string; href?: string }[] = [
   {
     label: 'Problem',
     value:
-      'I wanted a place to post my photography and write about life in Japan, and room to experiment with interactive features without pulling in a frontend framework or off-the-shelf plugins.',
+      'I wanted a place to post my photography and write about life in Japan, and room to experiment with interactive features without pulling in a frontend framework or off the shelf plugins.',
   },
   { label: 'My role', value: 'Solo designer and developer, 2024 to present.' },
   {
@@ -88,15 +89,15 @@ const majorFeatures: {
 }[] = [
   {
     pillar: 'reader',
-    title: 'Reader-controlled language modes',
-    body: 'Every post is readable in normal English, Simple English, and Japanese, switched from a toggle in the navbar. Readers can switch modes without leaving the page, and their selection persists between posts. The blog is read by native English speakers, English learners, and Japanese friends. The demo below uses the production language-switching component on a paragraph from a published post; try the toggle.',
+    title: 'Reader controlled language modes',
+    body: 'Every post is readable in normal English, Simple English, and Japanese, switched from a toggle in the navbar. Readers can switch modes without leaving the page, and their selection persists between posts. The blog is read by native English speakers, English learners, and Japanese friends. The demo below uses the production language switching component on a paragraph from a published post. Try the toggle.',
     media: 'lang',
   },
   {
     pillar: 'authoring',
     title: 'A custom editor for trilingual posts',
     body: [
-      'Every post has three language versions of each paragraph alongside captions and image placement, and editing that as raw MDX meant counting slots by eye and constantly misaligning them. I built a local dev-only editor that parses the MDX file and gives every language version, caption, and image slot its own input field.',
+      'Every post has three language versions of each paragraph alongside captions and image placement, and editing that as raw MDX meant counting slots by eye and constantly misaligning them. I built a local dev editor that parses the MDX file and gives every language version, caption, and image slot its own input field.',
       'It writes back to the same .mdx file on disk. If I ever stop using the editor, I can still open the file and keep working on it by hand.',
     ],
     media: 'editor',
@@ -108,7 +109,7 @@ const majorFeatures: {
     title: 'A validator that gets stricter when you publish',
     body: [
       'Before publishing, I run a validation script that checks for empty translation slots, missing frontmatter, oversized or unused images, GPS metadata off my phone, mojibake, and leftover placeholder text.',
-      'Draft posts report incomplete content as warnings. Once the draft flag is removed, the same findings become errors and the command exits non-zero. This lets me work on incomplete posts without constant failures while still preventing them from being published accidentally.',
+      'Draft posts report incomplete content as warnings. Once the draft flag is removed, the same findings become errors and the command fails. This lets me work on incomplete posts without constant failures while still preventing them from being published accidentally.',
     ],
     media: 'checkpost',
   },
@@ -120,6 +121,7 @@ const minorFeatures: {
   body: string;
   media: 'quiz' | 'shot' | 'none';
   image?: ImageMetadata;
+  darkImage?: ImageMetadata;
   alt?: string;
 }[] = [
   {
@@ -134,7 +136,8 @@ const minorFeatures: {
     body: 'Some posts end in a photo gallery. I could not find one that looked or behaved the way I wanted, so I built the component myself.',
     media: 'shot',
     image: galleryShot,
-    alt: 'A post gallery on bloggydoggy.com: photos styled as polaroids with handwritten captions, pinned to a grid-paper scrapbook background',
+    darkImage: galleryDarkShot,
+    alt: 'A post gallery on bloggydoggy.com: photos styled as polaroids with handwritten captions, pinned to a grid paper scrapbook background',
   },
   {
     pillar: 'reader',
@@ -151,7 +154,7 @@ const minorFeatures: {
   {
     pillar: 'reader',
     title: 'Likes',
-    body: 'A simple like counter on the same Workers API, avoiding third-party embed scripts on every post.',
+    body: 'A simple like counter on the same Workers API, avoiding third party embed scripts on every post.',
     media: 'none',
   },
   {
@@ -174,6 +177,9 @@ const minorFeatures: {
       logo={bloggydoggyLogo}
       url={d.url}
       repo={d.repo}
+      heroImage={d.cardImage}
+      heroImageDark={d.cardImageDark}
+      heroAlt="The bloggydoggy.com homepage: a top bar with English, Ez English, and Japanese mode switches above recent blog posts and photography"
     />
 
     <dl class="glance">
@@ -235,7 +241,7 @@ const minorFeatures: {
                       <pre class="terminal"><code>{checkPostOutput}</code></pre>
                     )}
                     {f.media === 'editor' && f.image && (
-                      <Image class="major-shot" src={f.image} alt={f.alt ?? ''} width={1440} />
+                      <ThemeImage class="major-shot" src={f.image} alt={f.alt ?? ''} width={1440} />
                     )}
                   </article>
                 ))}
@@ -258,7 +264,13 @@ const minorFeatures: {
                     </div>
                     {f.media === 'quiz' && <QuizDemo />}
                     {f.media === 'shot' && f.image && (
-                      <Image class="minor-shot" src={f.image} alt={f.alt ?? ''} width={520} />
+                      <ThemeImage
+                        class="minor-shot"
+                        src={f.image}
+                        darkSrc={f.darkImage}
+                        alt={f.alt ?? ''}
+                        width={520}
+                      />
                     )}
                   </article>
                 ))}
@@ -326,7 +338,7 @@ const minorFeatures: {
             <PressToLight />
           </div>
           <figcaption>
-            <strong>Press to light.</strong> From the culture-festival post:
+            <strong>Press to light.</strong> From the culture festival post:
             press the tactile switch and the LED in the photo lights up. Go
             ahead, press it.
           </figcaption>
@@ -351,7 +363,7 @@ const minorFeatures: {
       </p>
       <p>
         Automating photo prep earlier would have saved a lot of guesswork.
-        Before writing the script, I was double-compressing some photos and
+        Before writing the script, I was double compressing some photos and
         missing others, then wondering why certain posts felt heavy.
       </p>
       <p>
