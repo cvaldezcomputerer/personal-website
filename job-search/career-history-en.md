@@ -71,7 +71,7 @@ Duties:
 
 2024 to present. Built and run alone.
 
-- Over 1,000 visits on a typical school day (October 2026), about 90% from Japan and mostly from school Chromebooks
+- ~80k visits in 6 months, up 12x since September, 99% from Japan and mostly from school Chromebooks
 - Real-time multiplayer classroom games with WebSocket game rooms on Durable Objects. Stack: TypeScript, Astro, Cloudflare Workers, D1, KV, automatic deploys on push to main
 - Town guide with 19 restaurants and 4 local shrines, and a 1,810-entry dictionary of the local dialect, transcribed from a local book
 - A school web filter blocked the game server's workers.dev address and broke a class mid-lesson. Fixed it by routing the game servers through the site's own domain.

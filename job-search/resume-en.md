@@ -44,7 +44,7 @@ American IT professional based in Japan since 2023. Two years of university IT s
 
 **Takko Town English Guide —** [takkotaco.com](https://takkotaco.com)
 
-> • Full-stack platform with real-time multiplayer games and a town map; 1,000+ visits per school day
+> • Full-stack platform with real-time multiplayer games and a town map; ~80k visits in 6 months, up 12x since September
 >
 > • Cloudflare Workers + Durable Objects backend with WebSocket-based stateful game rooms
 
